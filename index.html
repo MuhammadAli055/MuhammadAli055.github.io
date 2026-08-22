@@ -3,234 +3,1044 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Muhammad Ali — Data Scientist in Training</title>
+
 <meta name="description" content="Business Data Analytics student and ML intern building real data science systems on real data.">
+
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'DM Sans',sans-serif;background:#F9FAFB;color:#111827;font-size:16px;line-height:1.75}
-a{color:#1E3A8A;text-decoration:none}
-a:hover{color:#0EA5E9}
 
-/* NAV */
-nav{background:#fff;border-bottom:1px solid #E2E8F0;padding:0 2rem;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;height:60px}
-.nav-logo{display:flex;align-items:center;gap:10px}
-.logo-mark{width:32px;height:32px;background:#1E3A8A;border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.logo-mark span{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:#fff;letter-spacing:-0.5px}
-.logo-name{font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;color:#111827}
-.nav-links{display:flex;gap:1.75rem;align-items:center}
-.nav-links a{font-size:14px;font-weight:500;color:#6B7280}
-.nav-links a:hover{color:#1E3A8A}
-.nav-cta{background:#1E3A8A;color:#fff!important;padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600}
-.nav-cta:hover{background:#0EA5E9;color:#fff!important}
-
-/* HERO */
-.hero{background:#1E3A8A;padding:5rem 2rem 4rem;text-align:center}
-.hero-inner{max-width:700px;margin:0 auto}
-.hero-tag{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#0EA5E9;font-weight:600;margin-bottom:1.25rem}
-h1{font-family:'Space Grotesk',sans-serif;font-size:2.4rem;font-weight:700;color:#fff;line-height:1.15;margin-bottom:1rem}
-h1 span{color:#0EA5E9}
-.hero-sub{font-size:1.05rem;color:rgba(255,255,255,0.72);max-width:520px;margin:0 auto 2rem;line-height:1.7}
-.hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-.btn-primary{background:#0EA5E9;color:#fff;padding:11px 24px;border-radius:9px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;transition:opacity 0.2s}
-.btn-primary:hover{opacity:0.88;color:#fff}
-.btn-secondary{background:rgba(255,255,255,0.1);color:#fff;padding:11px 24px;border-radius:9px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,0.2)}
-.btn-secondary:hover{background:rgba(255,255,255,0.18);color:#fff}
-
-/* PROOF STRIP */
-.proof{background:#EFF6FF;border-top:3px solid #0EA5E9;padding:2rem 2rem}
-.proof-inner{max-width:800px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:center}
-.proof-item{}
-.proof-val{font-family:'Space Grotesk',sans-serif;font-size:2.2rem;font-weight:700;color:#1E3A8A}
-.proof-label{font-size:13px;color:#374151;margin-top:4px;line-height:1.4}
-.proof-sub{font-size:11px;color:#9CA3AF;margin-top:2px}
-
-/* SECTIONS */
-section{padding:4rem 2rem}
-.section-inner{max-width:860px;margin:0 auto}
-.section-tag{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#0EA5E9;font-weight:600;border-left:2px solid #0EA5E9;padding-left:10px;margin-bottom:0.75rem}
-h2{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;color:#111827;margin-bottom:1.5rem}
-
-/* WORK */
-.work{background:#fff}
-.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
-.project-card{background:#F9FAFB;border:1px solid #E2E8F0;border-radius:12px;padding:1.5rem;transition:border-color 0.2s}
-.project-card:hover{border-color:#0EA5E9}
-.project-card.lead{grid-column:1/-1;background:#EFF6FF;border-color:#DBEAFE}
-.project-tag{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:#0EA5E9;margin-bottom:0.6rem}
-.project-card h3{font-family:'Space Grotesk',sans-serif;font-size:1.05rem;font-weight:700;color:#111827;margin-bottom:0.5rem}
-.project-card p{font-size:14px;color:#6B7280;line-height:1.65;margin-bottom:1rem}
-.project-metric{display:inline-block;background:#fff;border:1px solid #E2E8F0;border-radius:6px;padding:4px 10px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;color:#1E3A8A;margin-right:6px;margin-bottom:6px}
-.project-link{font-size:13px;font-weight:600;color:#0EA5E9;display:inline-block;margin-top:0.5rem}
-
-/* ABOUT */
-.about{background:#F9FAFB}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
-.about-text p{color:#374151;margin-bottom:1rem;font-size:15px}
-.about-text p:last-child{margin-bottom:0}
-.skills-block{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:1.5rem}
-.skills-block h3{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;color:#111827;margin-bottom:1rem}
-.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
-.skill-tag{background:#EFF6FF;color:#1E3A8A;font-size:12px;font-weight:600;padding:5px 12px;border-radius:100px}
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <h2>Let's talk.</h2>
-  <p>Open to junior data scientist roles, remote opportunities, and collaborations.</p>
-  <div class="contact-links">
-    <a href="https://www.linkedin.com/in/muhammad-ali055" target="_blank" class="contact-btn primary">LinkedIn</a>
-    <a href="https://github.com/MuhammadAli055" target="_blank" class="contact-btn">GitHub</a>
-    <a href="https://MuhammadAli055.github.io/flyrank-ml-internship/" target="_blank" class="contact-btn">Research Paper</a>
-    <a href="mailto:your-email@gmail.com" class="contact-btn">Email</a>
-  </div>
-</section>
-/* FOOTER */
-footer{background:#111827;color:rgba(255,255,255,0.5);text-align:center;padding:1.5rem 2rem;font-size:13px}
-footer a{color:#0EA5E9}
-
-/* RESPONSIVE */
-@media(max-width:640px){
-  h1{font-size:1.7rem}
-  .proof-inner{grid-template-columns:1fr}
-  .project-grid{grid-template-columns:1fr}
-  .project-card.lead{grid-column:auto}
-  .about-grid{grid-template-columns:1fr}
-  .nav-links{display:none}
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
-input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.3); }
-input:focus, textarea:focus { border-color: #0EA5E9 !important; }
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:#F9FAFB;
+  color:#111827;
+  font-size:16px;
+  line-height:1.75;
+}
+
+a{
+  color:#1E3A8A;
+  text-decoration:none;
+}
+
+a:hover{
+  color:#0EA5E9;
+}
+
+
+/* =========================
+   NAV
+========================= */
+
+nav{
+  background:#fff;
+  border-bottom:1px solid #E2E8F0;
+  padding:0 2rem;
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:60px;
+}
+
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo-mark{
+  width:32px;
+  height:32px;
+  background:#1E3A8A;
+  border-radius:7px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+
+.logo-mark span{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:12px;
+  font-weight:700;
+  color:#fff;
+  letter-spacing:-0.5px;
+}
+
+.logo-name{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:15px;
+  font-weight:600;
+  color:#111827;
+}
+
+.nav-links{
+  display:flex;
+  gap:1.75rem;
+  align-items:center;
+}
+
+.nav-links a{
+  font-size:14px;
+  font-weight:500;
+  color:#6B7280;
+}
+
+.nav-links a:hover{
+  color:#1E3A8A;
+}
+
+.nav-cta{
+  background:#1E3A8A;
+  color:#fff!important;
+  padding:7px 16px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:600;
+}
+
+.nav-cta:hover{
+  background:#0EA5E9;
+  color:#fff!important;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  background:#1E3A8A;
+  padding:5rem 2rem 4rem;
+  text-align:center;
+}
+
+.hero-inner{
+  max-width:700px;
+  margin:0 auto;
+}
+
+.hero-tag{
+  font-size:12px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:#0EA5E9;
+  font-weight:600;
+  margin-bottom:1.25rem;
+}
+
+h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:2.4rem;
+  font-weight:700;
+  color:#fff;
+  line-height:1.15;
+  margin-bottom:1rem;
+}
+
+h1 span{
+  color:#0EA5E9;
+}
+
+.hero-sub{
+  font-size:1.05rem;
+  color:rgba(255,255,255,0.72);
+  max-width:520px;
+  margin:0 auto 2rem;
+  line-height:1.7;
+}
+
+.hero-buttons{
+  display:flex;
+  gap:1rem;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn-primary{
+  background:#0EA5E9;
+  color:#fff;
+  padding:11px 24px;
+  border-radius:9px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:14px;
+  font-weight:600;
+  transition:opacity 0.2s;
+}
+
+.btn-primary:hover{
+  opacity:0.88;
+  color:#fff;
+}
+
+.btn-secondary{
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+  padding:11px 24px;
+  border-radius:9px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:14px;
+  font-weight:600;
+  border:1px solid rgba(255,255,255,0.2);
+}
+
+.btn-secondary:hover{
+  background:rgba(255,255,255,0.18);
+  color:#fff;
+}
+
+
+/* =========================
+   PROOF STRIP
+========================= */
+
+.proof{
+  background:#EFF6FF;
+  border-top:3px solid #0EA5E9;
+  padding:2rem;
+}
+
+.proof-inner{
+  max-width:800px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1rem;
+  text-align:center;
+}
+
+.proof-val{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:2.2rem;
+  font-weight:700;
+  color:#1E3A8A;
+}
+
+.proof-label{
+  font-size:13px;
+  color:#374151;
+  margin-top:4px;
+  line-height:1.4;
+}
+
+.proof-sub{
+  font-size:11px;
+  color:#9CA3AF;
+  margin-top:2px;
+}
+
+
+/* =========================
+   SECTIONS
+========================= */
+
+section{
+  padding:4rem 2rem;
+}
+
+.section-inner{
+  max-width:860px;
+  margin:0 auto;
+}
+
+.section-tag{
+  font-size:11px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:#0EA5E9;
+  font-weight:600;
+  border-left:2px solid #0EA5E9;
+  padding-left:10px;
+  margin-bottom:0.75rem;
+}
+
+h2{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.6rem;
+  font-weight:700;
+  color:#111827;
+  margin-bottom:1.5rem;
+}
+
+
+/* =========================
+   WORK
+========================= */
+
+.work{
+  background:#fff;
+}
+
+.project-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1.25rem;
+}
+
+.project-card{
+  background:#F9FAFB;
+  border:1px solid #E2E8F0;
+  border-radius:12px;
+  padding:1.5rem;
+  transition:border-color 0.2s;
+}
+
+.project-card:hover{
+  border-color:#0EA5E9;
+}
+
+.project-card.lead{
+  grid-column:1/-1;
+  background:#EFF6FF;
+  border-color:#DBEAFE;
+}
+
+.project-tag{
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:#0EA5E9;
+  margin-bottom:0.6rem;
+}
+
+.project-card h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.05rem;
+  font-weight:700;
+  color:#111827;
+  margin-bottom:0.5rem;
+}
+
+.project-card p{
+  font-size:14px;
+  color:#6B7280;
+  line-height:1.65;
+  margin-bottom:1rem;
+}
+
+.project-metric{
+  display:inline-block;
+  background:#fff;
+  border:1px solid #E2E8F0;
+  border-radius:6px;
+  padding:4px 10px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:12px;
+  font-weight:600;
+  color:#1E3A8A;
+  margin-right:6px;
+  margin-bottom:6px;
+}
+
+.project-link{
+  font-size:13px;
+  font-weight:600;
+  color:#0EA5E9;
+  display:inline-block;
+  margin-top:0.5rem;
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+.about{
+  background:#F9FAFB;
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2rem;
+  align-items:start;
+}
+
+.about-text p{
+  color:#374151;
+  margin-bottom:1rem;
+  font-size:15px;
+}
+
+.about-text p:last-child{
+  margin-bottom:0;
+}
+
+.skills-block{
+  background:#fff;
+  border:1px solid #E2E8F0;
+  border-radius:12px;
+  padding:1.5rem;
+}
+
+.skills-block h3{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:14px;
+  font-weight:700;
+  color:#111827;
+  margin-bottom:1rem;
+}
+
+.skill-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.skill-tag{
+  background:#EFF6FF;
+  color:#1E3A8A;
+  font-size:12px;
+  font-weight:600;
+  padding:5px 12px;
+  border-radius:100px;
+}
+
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact{
+  background:#111827;
+  color:#fff;
+  text-align:center;
+}
+
+.contact h2{
+  color:#fff;
+}
+
+.contact > p{
+  color:rgba(255,255,255,0.72);
+}
+
+
+/* Contact Buttons */
+
+.contact-links{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:1.5rem;
+}
+
+.contact-btn{
+  display:inline-block;
+  background:#fff;
+  color:#1E3A8A;
+  border:1px solid #E2E8F0;
+  padding:9px 16px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:600;
+  transition:all 0.2s;
+}
+
+.contact-btn:hover{
+  background:#0EA5E9;
+  color:#fff;
+  border-color:#0EA5E9;
+}
+
+.contact-btn.primary{
+  background:#0EA5E9;
+  color:#fff;
+  border-color:#0EA5E9;
+}
+
+.contact-btn.primary:hover{
+  opacity:0.88;
+}
+
+
+/* Contact Form */
+
+#contact-form{
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+}
+
+#contact-form label{
+  color:rgba(255,255,255,0.75) !important;
+}
+
+
+/* Input + Textarea */
+
+#contact-form input,
+#contact-form textarea{
+  width:100%;
+  padding:12px 14px !important;
+  border-radius:8px;
+  border:1px solid #CBD5E1 !important;
+  background:#fff !important;
+  color:#111827 !important;
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  outline:none;
+  transition:all 0.2s;
+}
+
+
+/* Placeholder */
+
+#contact-form input::placeholder,
+#contact-form textarea::placeholder{
+  color:#94A3B8 !important;
+  opacity:1;
+}
+
+
+/* Focus */
+
+#contact-form input:focus,
+#contact-form textarea:focus{
+  border-color:#0EA5E9 !important;
+  box-shadow:0 0 0 3px rgba(14,165,233,0.15);
+}
+
+
+/* Send Button */
+
+#contact-form button{
+  background:#0EA5E9;
+  color:#fff;
+  border:none;
+  padding:12px 28px;
+  border-radius:9px;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  transition:opacity 0.2s;
+  align-self:flex-start;
+}
+
+#contact-form button:hover{
+  opacity:0.88;
+}
+
+
+/* Success Message */
+
+#form-success{
+  display:none;
+  background:rgba(16,185,129,0.15);
+  border:1px solid rgba(16,185,129,0.3);
+  border-radius:10px;
+  padding:1.25rem;
+  text-align:center;
+  margin-top:1rem;
+}
+
+#form-success p:first-child{
+  color:#6EE7B7;
+  font-weight:600;
+  font-size:15px;
+}
+
+#form-success p:last-child{
+  color:rgba(255,255,255,0.6);
+  font-size:13px;
+  margin-top:4px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  background:#111827;
+  color:rgba(255,255,255,0.5);
+  text-align:center;
+  padding:1.5rem 2rem;
+  font-size:13px;
+}
+
+footer a{
+  color:#0EA5E9;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:640px){
+
+  h1{
+    font-size:1.7rem;
+  }
+
+  .proof-inner{
+    grid-template-columns:1fr;
+  }
+
+  .project-grid{
+    grid-template-columns:1fr;
+  }
+
+  .project-card.lead{
+    grid-column:auto;
+  }
+
+  .about-grid{
+    grid-template-columns:1fr;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  /* Contact form mobile layout */
+
+  #contact-form > div:first-child{
+    grid-template-columns:1fr !important;
+  }
+
+}
+
 </style>
 </head>
+
+
 <body>
 
-<!-- NAV -->
+
+<!-- =========================
+     NAV
+========================= -->
+
 <nav>
+
   <div class="nav-logo">
-    <div class="logo-mark"><span>MA</span></div>
-    <span class="logo-name">Muhammad Ali</span>
+
+    <div class="logo-mark">
+      <span>MA</span>
+    </div>
+
+    <span class="logo-name">
+      Muhammad Ali
+    </span>
+
   </div>
+
+
   <div class="nav-links">
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="https://github.com/MuhammadAli055" target="_blank">GitHub</a>
-    <a href="#contact" class="nav-cta">Contact</a>
+
+    <a href="#work">
+      Work
+    </a>
+
+    <a href="#about">
+      About
+    </a>
+
+    <a href="https://github.com/MuhammadAli055" target="_blank">
+      GitHub
+    </a>
+
+    <a href="#contact" class="nav-cta">
+      Contact
+    </a>
+
   </div>
+
 </nav>
 
-<!-- HERO -->
+
+
+<!-- =========================
+     HERO
+========================= -->
+
 <div class="hero">
+
   <div class="hero-inner">
-    <p class="hero-tag">Data Scientist in Training · Lahore, Pakistan</p>
-    <h1>Junior data scientist<br>who already <span>did it</span></h1>
-    <p class="hero-sub">Real ML on 78.8 million search records. Honest validation. Results you can trace — because the repo is public and the numbers are verified.</p>
+
+    <p class="hero-tag">
+      Data Scientist in Training · Lahore, Pakistan
+    </p>
+
+    <h1>
+      Junior data scientist<br>
+      who already <span>did it</span>
+    </h1>
+
+    <p class="hero-sub">
+      Real ML on 78.8 million search records. Honest validation.
+      Results you can trace — because the repo is public and the numbers are verified.
+    </p>
+
     <div class="hero-buttons">
-      <a href="https://MuhammadAli055.github.io/flyrank-ml-internship/" target="_blank" class="btn-primary">Read the Research Paper</a>
-      <a href="#work" class="btn-secondary">See My Work</a>
+
+      <a
+        href="https://MuhammadAli055.github.io/flyrank-ml-internship/"
+        target="_blank"
+        class="btn-primary"
+      >
+        Read the Research Paper
+      </a>
+
+      <a
+        href="#work"
+        class="btn-secondary"
+      >
+        See My Work
+      </a>
+
     </div>
+
   </div>
+
 </div>
 
-<!-- PROOF STRIP -->
+
+
+<!-- =========================
+     PROOF STRIP
+========================= -->
+
 <div class="proof">
+
   <div class="proof-inner">
+
     <div class="proof-item">
-      <div class="proof-val">3×</div>
-      <div class="proof-label">Precision improvement over baseline rule</div>
-      <div class="proof-sub">Precision@50: 0.240 → 0.740</div>
+
+      <div class="proof-val">
+        3×
+      </div>
+
+      <div class="proof-label">
+        Precision improvement over baseline rule
+      </div>
+
+      <div class="proof-sub">
+        Precision@50: 0.240 → 0.740
+      </div>
+
     </div>
+
+
     <div class="proof-item">
-      <div class="proof-val">78.8M</div>
-      <div class="proof-label">Real daily search records analyzed</div>
-      <div class="proof-sub">FlyRank warehouse · March 2026</div>
+
+      <div class="proof-val">
+        78.8M
+      </div>
+
+      <div class="proof-label">
+        Real daily search records analyzed
+      </div>
+
+      <div class="proof-sub">
+        FlyRank warehouse · March 2026
+      </div>
+
     </div>
+
+
     <div class="proof-item">
-      <div class="proof-val">0.750</div>
-      <div class="proof-label">ROC-AUC on client-holdout test set</div>
-      <div class="proof-sub">Unseen clients · Random Forest</div>
+
+      <div class="proof-val">
+        0.750
+      </div>
+
+      <div class="proof-label">
+        ROC-AUC on client-holdout test set
+      </div>
+
+      <div class="proof-sub">
+        Unseen clients · Random Forest
+      </div>
+
     </div>
+
   </div>
+
 </div>
 
-<!-- WORK -->
+
+
+<!-- =========================
+     WORK
+========================= -->
+
 <section class="work" id="work">
+
   <div class="section-inner">
-    <p class="section-tag">Selected Work</p>
-    <h2>Projects built on real data</h2>
+
+    <p class="section-tag">
+      Selected Work
+    </p>
+
+    <h2>
+      Projects built on real data
+    </h2>
+
 
     <div class="project-grid">
 
-      <!-- Lead project -->
+
+      <!-- Lead Project -->
+
       <div class="project-card lead">
-        <p class="project-tag">FlyRank AI · ML Internship · July–Sep 2026</p>
-        <h3>Content Opportunity Scoring Pipeline</h3>
-        <p>Built an end-to-end content scoring system on 78.8 million daily search performance records across 519,606 content items. Trained and compared Logistic Regression, Decision Tree, and Random Forest models validated with client-holdout cross-validation. Delivered a ranked action queue with explainable reason codes.</p>
+
+        <p class="project-tag">
+          FlyRank AI · ML Internship · July–Sep 2026
+        </p>
+
+        <h3>
+          Content Opportunity Scoring Pipeline
+        </h3>
+
+        <p>
+          Built an end-to-end content scoring system on 78.8 million daily
+          search performance records across 519,606 content items.
+          Trained and compared Logistic Regression, Decision Tree, and
+          Random Forest models validated with client-holdout cross-validation.
+          Delivered a ranked action queue with explainable reason codes.
+        </p>
+
         <div>
-          <span class="project-metric">Precision@50: 0.740</span>
-          <span class="project-metric">ROC-AUC: 0.750</span>
-          <span class="project-metric">3× over baseline</span>
-          <span class="project-metric">DuckDB · scikit-learn · Hugging Face</span>
+
+          <span class="project-metric">
+            Precision@50: 0.740
+          </span>
+
+          <span class="project-metric">
+            ROC-AUC: 0.750
+          </span>
+
+          <span class="project-metric">
+            3× over baseline
+          </span>
+
+          <span class="project-metric">
+            DuckDB · scikit-learn · Hugging Face
+          </span>
+
         </div>
+
         <br>
-        <a href="https://MuhammadAli055.github.io/flyrank-ml-internship/" target="_blank" class="project-link">Read the research paper →</a>
+
+        <a
+          href="https://MuhammadAli055.github.io/flyrank-ml-internship/"
+          target="_blank"
+          class="project-link"
+        >
+          Read the research paper →
+        </a>
+
         &nbsp;&nbsp;
-        <a href="https://github.com/MuhammadAli055/flyrank-ml-internship" target="_blank" class="project-link">View repo →</a>
+
+        <a
+          href="https://github.com/MuhammadAli055/flyrank-ml-internship"
+          target="_blank"
+          class="project-link"
+        >
+          View repo →
+        </a>
+
       </div>
+
+
 
       <!-- Code Alpha -->
+
       <div class="project-card">
-        <p class="project-tag">Code Alpha · ML Internship · Feb–Mar 2026</p>
-        <h3>Multi-Model ML Pipeline</h3>
-        <p>Built four ML models: credit risk prediction (LR + RF), audio emotion recognition (LSTM + MFCC), handwritten character recognition (CNN + OCR), and disease risk prediction from medical data. Tuned all models with GridSearchCV.</p>
+
+        <p class="project-tag">
+          Code Alpha · ML Internship · Feb–Mar 2026
+        </p>
+
+        <h3>
+          Multi-Model ML Pipeline
+        </h3>
+
+        <p>
+          Built four ML models: credit risk prediction (LR + RF),
+          audio emotion recognition (LSTM + MFCC), handwritten character
+          recognition (CNN + OCR), and disease risk prediction from medical data.
+          Tuned all models with GridSearchCV.
+        </p>
+
         <div>
-          <span class="project-metric">98% accuracy</span>
-          <span class="project-metric">scikit-learn · TensorFlow</span>
+
+          <span class="project-metric">
+            98% accuracy
+          </span>
+
+          <span class="project-metric">
+            scikit-learn · TensorFlow
+          </span>
+
         </div>
+
       </div>
+
+
 
       <!-- NLP -->
+
       <div class="project-card">
-        <p class="project-tag">Independent Project · 2026</p>
-        <h3>NLP Sentiment Analysis</h3>
-        <p>Analyzed 84,484 Google Play Store reviews across 7 Pakistani apps including Daraz, OLX, and Khaadi. Applied VADER sentiment analysis and LDA topic modeling to surface actionable product insights.</p>
+
+        <p class="project-tag">
+          Independent Project · 2026
+        </p>
+
+        <h3>
+          NLP Sentiment Analysis
+        </h3>
+
+        <p>
+          Analyzed 84,484 Google Play Store reviews across 7 Pakistani apps
+          including Daraz, OLX, and Khaadi. Applied VADER sentiment analysis
+          and LDA topic modeling to surface actionable product insights.
+        </p>
+
         <div>
-          <span class="project-metric">84,484 reviews</span>
-          <span class="project-metric">VADER · LDA · pandas</span>
+
+          <span class="project-metric">
+            84,484 reviews
+          </span>
+
+          <span class="project-metric">
+            VADER · LDA · pandas
+          </span>
+
         </div>
+
       </div>
+
+
 
       <!-- Power BI -->
+
       <div class="project-card">
-        <p class="project-tag">Portfolio Project · 2025</p>
-        <h3>Power BI Adventure Works Dashboard</h3>
-        <p>Built a 9-table star schema data model with 25 visuals covering $29.35M revenue scope. Designed for executive-level reporting with drill-through and dynamic filtering.</p>
+
+        <p class="project-tag">
+          Portfolio Project · 2025
+        </p>
+
+        <h3>
+          Power BI Adventure Works Dashboard
+        </h3>
+
+        <p>
+          Built a 9-table star schema data model with 25 visuals covering
+          $29.35M revenue scope. Designed for executive-level reporting
+          with drill-through and dynamic filtering.
+        </p>
+
         <div>
-          <span class="project-metric">$29.35M scope</span>
-          <span class="project-metric">25 visuals · Power BI</span>
+
+          <span class="project-metric">
+            $29.35M scope
+          </span>
+
+          <span class="project-metric">
+            25 visuals · Power BI
+          </span>
+
         </div>
+
       </div>
+
 
     </div>
+
   </div>
+
 </section>
 
-<!-- ABOUT -->
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
 <section class="about" id="about">
+
   <div class="section-inner">
-    <p class="section-tag">About</p>
-    <h2>Who I am</h2>
+
+    <p class="section-tag">
+      About
+    </p>
+
+    <h2>
+      Who I am
+    </h2>
+
+
     <div class="about-grid">
+
+
       <div class="about-text">
-        <p>I am a Business Data Analytics student at COMSATS University Islamabad, Lahore Campus (CGPA 3.70/4.00, graduating 2028) — currently in my second year and already building real ML systems during internships.</p>
-        <p>My goal is to become a data scientist at a multinational company. I am focused on building a portfolio of real work — real data, real validation, honest results — rather than tutorial projects.</p>
-        <p>I work entirely browser-based using Google Colab and GitHub. Every project I have built is publicly reproducible from my GitHub repositories.</p>
-        <p><strong>Education:</strong> BS Business Data Analytics · COMSATS University Islamabad · Expected 2028</p>
-        <p><strong>Currently:</strong> ML Internship at FlyRank AI · General AI Fluency Track · Building personal portfolio</p>
+
+        <p>
+          I am a Business Data Analytics student at COMSATS University
+          Islamabad, Lahore Campus (CGPA 3.70/4.00, graduating 2028) —
+          currently in my second year and already building real ML systems
+          during internships.
+        </p>
+
+        <p>
+          My goal is to become a data scientist at a multinational company.
+          I am focused on building a portfolio of real work — real data,
+          real validation, honest results — rather than tutorial projects.
+        </p>
+
+        <p>
+          I work entirely browser-based using Google Colab and GitHub.
+          Every project I have built is publicly reproducible from my
+          GitHub repositories.
+        </p>
+
+        <p>
+          <strong>Education:</strong>
+          BS Business Data Analytics · COMSATS University Islamabad · Expected 2028
+        </p>
+
+        <p>
+          <strong>Currently:</strong>
+          ML Internship at FlyRank AI · General AI Fluency Track · Building personal portfolio
+        </p>
+
       </div>
+
+
+
       <div>
+
         <div class="skills-block">
-          <h3>Technical Skills</h3>
+
+          <h3>
+            Technical Skills
+          </h3>
+
           <div class="skill-tags">
+
             <span class="skill-tag">Python</span>
             <span class="skill-tag">pandas</span>
             <span class="skill-tag">scikit-learn</span>
@@ -245,108 +1055,353 @@ input:focus, textarea:focus { border-color: #0EA5E9 !important; }
             <span class="skill-tag">NLP</span>
             <span class="skill-tag">EDA</span>
             <span class="skill-tag">Data Visualization</span>
+
           </div>
+
         </div>
+
+
         <br>
+
+
         <div class="skills-block">
-          <h3>Certifications</h3>
+
+          <h3>
+            Certifications
+          </h3>
+
           <div class="skill-tags">
-            <span class="skill-tag">Claude 101 · Anthropic Academy</span>
-            <span class="skill-tag">AI Fluency: Framework & Foundations</span>
-            <span class="skill-tag">FlyRank ML Internship · In Progress</span>
+
+            <span class="skill-tag">
+              Claude 101 · Anthropic Academy
+            </span>
+
+            <span class="skill-tag">
+              AI Fluency: Framework & Foundations
+            </span>
+
+            <span class="skill-tag">
+              FlyRank ML Internship · In Progress
+            </span>
+
           </div>
+
         </div>
+
       </div>
+
     </div>
+
   </div>
+
 </section>
 
-<!-- CONTACT -->
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
 <section class="contact" id="contact">
-  <h2>Let's talk.</h2>
-  <p>Open to junior data scientist roles, remote opportunities, and collaborations.</p>
+
+  <h2>
+    Let's talk.
+  </h2>
+
+  <p>
+    Open to junior data scientist roles, remote opportunities, and collaborations.
+  </p>
+
+
+  <!-- Contact Links -->
 
   <div class="contact-links">
-    <a href="https://www.linkedin.com/in/muhammad-ali055" target="_blank" class="contact-btn primary">LinkedIn</a>
-    <a href="https://github.com/MuhammadAli055" target="_blank" class="contact-btn">GitHub</a>
-    <a href="https://MuhammadAli055.github.io/flyrank-ml-internship/" target="_blank" class="contact-btn">Research Paper</a>
+
+    <a
+      href="https://www.linkedin.com/in/muhammad-ali055"
+      target="_blank"
+      class="contact-btn primary"
+    >
+      LinkedIn
+    </a>
+
+    <a
+      href="https://github.com/MuhammadAli055"
+      target="_blank"
+      class="contact-btn"
+    >
+      GitHub
+    </a>
+
+    <a
+      href="https://MuhammadAli055.github.io/flyrank-ml-internship/"
+      target="_blank"
+      class="contact-btn"
+    >
+      Research Paper
+    </a>
+
   </div>
 
+
+
+  <!-- Contact Form -->
+
   <div style="max-width:500px;margin:3rem auto 0;text-align:left;">
-    <p style="color:rgba(255,255,255,0.7);text-align:center;margin-bottom:1.5rem;font-size:15px;">Or send me a message directly — I reply within 24 hours.</p>
 
-    <form id="contact-form" action="https://formspree.io/f/xvkpyvoy" method="POST" style="display:flex;flex-direction:column;gap:1rem;">
+    <p
+      style="
+        color:rgba(255,255,255,0.7);
+        text-align:center;
+        margin-bottom:1.5rem;
+        font-size:15px;
+      "
+    >
+      Or send me a message directly — I reply within 24 hours.
+    </p>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+
+    <form
+      id="contact-form"
+      action="https://formspree.io/f/xvkpyvoy"
+      method="POST"
+    >
+
+
+      <!-- Name + Email -->
+
+      <div
+        style="
+          display:grid;
+          grid-template-columns:1fr 1fr;
+          gap:1rem;
+        "
+      >
+
         <div>
-          <label style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:6px;">Your Name</label>
-          <input type="text" name="name" required placeholder="Sarah Ahmed"
-            style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;">
+
+          <label
+            style="
+              font-size:12px;
+              font-weight:600;
+              letter-spacing:0.08em;
+              text-transform:uppercase;
+              display:block;
+              margin-bottom:6px;
+            "
+          >
+            Your Name
+          </label>
+
+          <input
+            type="text"
+            name="name"
+            required
+            placeholder="Sarah Ahmed"
+          >
+
         </div>
+
+
         <div>
-          <label style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:6px;">Your Email</label>
-          <input type="email" name="email" required placeholder="sarah@company.com"
-            style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;">
+
+          <label
+            style="
+              font-size:12px;
+              font-weight:600;
+              letter-spacing:0.08em;
+              text-transform:uppercase;
+              display:block;
+              margin-bottom:6px;
+            "
+          >
+            Your Email
+          </label>
+
+          <input
+            type="email"
+            name="email"
+            required
+            placeholder="sarah@company.com"
+          >
+
         </div>
+
       </div>
+
+
+
+      <!-- Subject -->
 
       <div>
-        <label style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:6px;">Subject</label>
-        <input type="text" name="subject" placeholder="Data Scientist opportunity at..."
-          style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;">
+
+        <label
+          style="
+            font-size:12px;
+            font-weight:600;
+            letter-spacing:0.08em;
+            text-transform:uppercase;
+            display:block;
+            margin-bottom:6px;
+          "
+        >
+          Subject
+        </label>
+
+        <input
+          type="text"
+          name="subject"
+          placeholder="Data Scientist opportunity at..."
+        >
+
       </div>
+
+
+
+      <!-- Message -->
 
       <div>
-        <label style="font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:6px;">Message</label>
-        <textarea name="message" required rows="5" placeholder="Hi Muhammad, I came across your research paper and..."
-          style="width:100%;padding:10px 14px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.08);color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;resize:vertical;"></textarea>
+
+        <label
+          style="
+            font-size:12px;
+            font-weight:600;
+            letter-spacing:0.08em;
+            text-transform:uppercase;
+            display:block;
+            margin-bottom:6px;
+          "
+        >
+          Message
+        </label>
+
+        <textarea
+          name="message"
+          required
+          rows="5"
+          placeholder="Hi Muhammad, I came across your research paper and..."
+        ></textarea>
+
       </div>
 
-      <button type="submit"
-        style="background:#0EA5E9;color:#fff;border:none;padding:12px 28px;border-radius:9px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity 0.2s;align-self:flex-start;">
+
+
+      <!-- Submit -->
+
+      <button type="submit">
         Send Message →
       </button>
 
+
     </form>
 
-    <div id="form-success" style="display:none;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);border-radius:10px;padding:1.25rem;text-align:center;margin-top:1rem;">
-      <p style="color:#6EE7B7;font-weight:600;font-size:15px;">✅ Message sent!</p>
-      <p style="color:rgba(255,255,255,0.6);font-size:13px;margin-top:4px;">I'll reply within 24 hours.</p>
+
+
+    <!-- Success Message -->
+
+    <div id="form-success">
+
+      <p>
+        ✅ Message sent!
+      </p>
+
+      <p>
+        I'll reply within 24 hours.
+      </p>
+
     </div>
 
   </div>
+
 </section>
 
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
 <script>
+
 const form = document.getElementById('contact-form');
+
 form.addEventListener('submit', async function(e) {
+
   e.preventDefault();
+
   const btn = form.querySelector('button[type="submit"]');
+
   btn.textContent = 'Sending...';
+
   btn.style.opacity = '0.7';
 
-  const data = new FormData(form);
-  const response = await fetch(form.action, {
-    method: 'POST',
-    body: data,
-    headers: { 'Accept': 'application/json' }
-  });
 
-  if (response.ok) {
-    form.style.display = 'none';
-    document.getElementById('form-success').style.display = 'block';
-  } else {
+  const data = new FormData(form);
+
+
+  try {
+
+    const response = await fetch(form.action, {
+
+      method:'POST',
+
+      body:data,
+
+      headers:{
+        'Accept':'application/json'
+      }
+
+    });
+
+
+    if(response.ok){
+
+      form.style.display = 'none';
+
+      document.getElementById('form-success').style.display = 'block';
+
+    }else{
+
+      btn.textContent = 'Send Message →';
+
+      btn.style.opacity = '1';
+
+      alert('Something went wrong. Please email me directly.');
+
+    }
+
+  } catch(error){
+
     btn.textContent = 'Send Message →';
+
     btn.style.opacity = '1';
-    alert('Something went wrong. Please email me directly.');
+
+    alert('Something went wrong. Please try again.');
+
   }
+
 });
+
 </script>
 
-<!-- FOOTER -->
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
 <footer>
-  <p>Muhammad Ali · <a href="https://github.com/MuhammadAli055">github.com/MuhammadAli055</a> · Built with plain HTML on GitHub Pages</p>
+
+  <p>
+    Muhammad Ali ·
+    <a href="https://github.com/MuhammadAli055">
+      github.com/MuhammadAli055
+    </a>
+    · Built with plain HTML on GitHub Pages
+  </p>
+
 </footer>
+
 
 </body>
 </html>
